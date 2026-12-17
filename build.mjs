@@ -39,6 +39,7 @@ function html(path,body){
  write(path+'/index.html',page)
 }
 html('',directory(brands))
+const releases=optional('releases.json')
 const leads={}
 for(const [slug,,,,,,,,topic,pattern] of brands){
  const root='/'+slug
@@ -49,9 +50,9 @@ for(const [slug,,,,,,,,topic,pattern] of brands){
  const links=digest(topic,pattern).slice(0,18)
  if(links.length!==18)throw Error(slug+' missing headlines')
  leads[slug]=links[0].url
- for(const tail of ['','/about','/saved','/feed.xml','/sitemap.xml',...archive.map(s=>'/story/'+s.id)]){
+ for(const tail of ['','/about','/saved','/feed.xml','/sitemap.xml',...releases.map(r=>'/story/'+r.story.id),...archive.map(s=>'/story/'+s.id)]){
   const path=root+tail
-  const {html:page,xml}=portal(new URL(path,base),brands,tail?stories:ordered,null,base)
+  const {html:page,xml}=portal(new URL(path,base),brands,[...releases,...(tail?stories:ordered)],null,base)
   if(xml){
    const extra=links.map(r=>'<item><title>'+esc(r.title)+' — '+esc(r.source)+'</title><link>'+esc(r.url)+'</link><guid>'+esc(r.url)+'</guid><pubDate>'+new Date(r.time).toUTCString()+'</pubDate></item>').join('')
    write(path,xml.replace('</channel>',()=>extra+'</channel>'))
