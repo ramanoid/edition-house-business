@@ -9,7 +9,7 @@ const brands=json('brands.json'),prefix='/edition-house-business',base='https://
 const sources={'Mint':['www.livemint.com'],'BBC':['www.bbc.co.uk','www.bbc.com'],'The Economic Times':['economictimes.indiatimes.com']}
 const incoming=['industry','markets','economy'].flatMap(k=>optional('inputs/'+k+'.json'))
 const seen=new Set(),archive=[]
-for(const r of [...incoming,...optional('previous.json')]){
+for(const r of [...optional('previous.json'),...incoming]){
  if(!r||!Object.hasOwn(categories,r.topic)||!Object.hasOwn(sources,r.source)||!Number.isSafeInteger(r.time)||r.time>Date.now()||r.time<Date.now()-45*86400000)continue
  if(![r.headline,r.body,r.url].every(t=>typeof t==='string'&&t.length>10&&t.length<1000&&!/[<>]/.test(t)))continue
  const u=new URL(r.url)
@@ -39,11 +39,11 @@ function html(path,body){
  write(path+'/index.html',page)
 }
 html('',directory(brands))
-const leads={},ids=new Set()
+const leads={}
 for(const [slug,,,,,,,,topic,pattern] of brands){
  const root='/'+slug
  const match=new RegExp('\\b(?:'+pattern+')','i')
- const score=r=>Number(r.topic===topic)*2+Number(match.test(r.headline))*3
+ const score=r=>Number(r.topic===topic)*2+Number(match.test(r.headline))*3+Math.max(0,8-(Date.now()-r.time)/21600000)
  const stories=archive.map(r=>({created:r.time,story:{...r,category:r.topic,editions:{[slug]:r}}}))
  const ordered=[...stories].sort((a,b)=>score(b.story)-score(a.story)||b.created-a.created)
  const links=digest(topic,pattern).slice(0,18)

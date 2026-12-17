@@ -26,11 +26,17 @@ group=sys.argv[1]
 topics={'economy':['economy','enterprise'],'industry':['industry','technology'],'markets':['companies','markets','money','world']}[group]
 rows=json.loads(Path('.data/headlines.json').read_text())
 skip=re.compile(r'\b(rape|murder|terror|attack|death|dead|accused|alleged|scam|fraud|war|arrest|assault|fire|missile|target price|stock picks?|recommendation|buy|sell|should you|tips|could|may|forecast|predicts?|outlook)\b',re.I)
-attempts=0; out=[]
+try:
+    with urllib.request.urlopen('https://ramanoid.github.io/edition-house-business/archive.json',timeout=12) as old:
+        known={r['url'] for r in json.load(old)}
+except (OSError,ValueError,KeyError):
+    known=set()
+attempts=0
+out=[]
 dest=Path(group+'.json')
 dest.write_text('[]')
 for r in rows:
-    if r['topic'] not in topics or len(r['summary'])<215 or skip.search(r['title']+' '+r['summary']):continue
+    if r['url'] in known or r['topic'] not in topics or len(r['summary'])<215 or skip.search(r['title']+' '+r['summary']):continue
     if '?' in r['title']:continue
     try:
         brief=prepare(r)

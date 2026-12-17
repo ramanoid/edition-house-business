@@ -36,10 +36,13 @@ export function portal(url,brands,stories,sample,base){
  }else{
   const own=items.filter(matches),ranked=digest(topic,pattern).filter(matches)
   const rows=[...new Set([...ranked.slice(0,18),...Object.keys(categories).flatMap(k=>ranked.filter(r=>r.topic===k).slice(0,12))])]
-  content=(q||cat?`<h2>${esc(categories[cat]||'Search')}${q?' · '+esc(q):''}</h2>`:'')+
-   (own.length?`<h3>${kicker} · Edition House</h3><div class="grid">${own.slice(0,6).map(card).join('')}</div>`:'')+
-   `<h3>Publisher headlines <span>Original sources ↗</span></h3>`+
-   (rows.length?`<div class="grid headlines">${rows.map(external).join('')}</div>`:`<p>${q||cat?'No matching publisher headlines.':'No publisher links from the past 48 hours.'} <a href="${root}">Return home</a></p>`)
+  const match=new RegExp('\\b(?:'+pattern+')','i')
+  const related=own.filter(r=>(r.topic===topic||match.test(r.headline))&&Date.now()-r.time<172800000)
+  const briefs=related.length?related.slice(0,3):own.slice(0,3)
+  const section=briefs.length?`<h3>${related.length?kicker:'Across the network'} · Edition House</h3><div class="grid">${briefs.map(card).join('')}</div>`:''
+  const publisher=(list,label)=>`<h3>${label} <span>Original sources ↗</span></h3><div class="grid headlines">${list.join('')}</div>`
+  const links=rows.map(external)
+  content=related.length?section+publisher(links,'Publisher headlines'):publisher(links.slice(0,3),kicker)+section+publisher(links.slice(3),'More headlines')
  }
  const header=`<header class="row"><a class="brand" href="${root}">${mark(i)}${esc(name)}</a><small>${num(i)} / ${esc(desk)}</small><form action="${root}"><input name="q" type="search" placeholder="Search coverage" aria-label="Search coverage" value="${esc(q)}"></form></header>
  <nav><a href="${root}" ${!cat&&!view&&!q?'aria-current="page"':''}>Home</a>${Object.entries(categories).filter(([key])=>key!=='business'||items.some(s=>s.topic===key)).map(([k,v])=>`<a href="${root}?cat=${k}" ${cat===k?'aria-current="page"':''}>${v}</a>`).join('')}<a href="${root}/saved">Saved</a><a href="${root}/about">About</a><a href="${root}/feed.xml">RSS</a></nav>`
