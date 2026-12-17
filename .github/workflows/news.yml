@@ -1,0 +1,63 @@
+name: Business news and Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */6 * * *'
+permissions:
+  contents: read
+jobs:
+  briefs:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [economy, industry, markets]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 refresh.py
+      - run: bash model.sh
+      - run: python3 briefs.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brief-${{ matrix.group }}
+          path: ${{ matrix.group }}.json
+          retention-days: 1
+  publish:
+    needs: briefs
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    concurrency:
+      group: business-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: github.event_name != 'push'
+        with:
+          pattern: brief-*
+          path: inputs
+          merge-multiple: true
+      - run: |
+          code=$(curl -sSL --retry 3 --max-time 40 -w '%{http_code}' -o last.json "https://ramanoid.github.io/edition-house-business/archive.json?run=$GITHUB_RUN_ID")
+          if [ "$code" = 200 ]; then mv last.json previous.json; elif [ "$code" != 404 ]; then exit 1; fi
+          python3 refresh.py
+          node build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - run: sleep 8
+      - uses: actions/deploy-pages@v4

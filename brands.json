@@ -1,0 +1,22 @@
+[
+["bellnote","Bellnote","Markets","Lead with the confirmed move and its benchmark","At the bell","#174899","wire","numbers","markets","index|nifty|sensex|stock|shares|rally"],
+["boardfolio","Boardfolio","Companies","Identify the decision maker and what the board approved","Inside the boardroom","#853125","paper","fact","companies","boardroom|appoints|chief executive|director|ceo|chairman"],
+["rupeeledger","Rupee Ledger","Economy","Set Indian data against the stated period and base","The economy in figures","#056658","data","numbers","economy","gdp|inflation|growth|india|rupee"],
+["founderpost","Founder Post","Startups","Explain what changes for the founding team","The next round","#713682","qa","impact","enterprise","startup|start-up|founder|venture capital|seed funding"],
+["millgate","Millgate","Manufacturing","Start on the factory floor with capacity and output","On the production line","#92431e","paper","place","industry","plant|manufactur|factory|steel|output|production"],
+["pocketprint","Pocketprint","Personal finance","Show how a household budget is affected","Your money","#245941","guide","impact","money","savings|salary|income|pension|retirement|deposit"],
+["creditroom","Credit Room","Banking","Distinguish the lender’s terms from the borrower’s costs","Lending desk","#293b73","data","numbers","money","bank|loan|credit|interest|lending|rbi"],
+["portcall","Portcall Journal","Global trade","Trace goods from origin to destination where known","Across borders","#126179","wire","place","economy","tariff|trade|export|import|shipment|customs"],
+["gridline","Gridline Report","Energy","Identify the project stage and separate targets from output","Power and fuels","#7d5309","data","context","industry","power|oil|energy|solar|renewable|gas|coal"],
+["workbrief","Workbrief","Employment","Put affected workers and effective dates first","At work","#9b3050","guide","when","companies","worker|employee|job|hiring|layoff|staff|salary|wages"],
+["dealquay","Deal Quay","Mergers and acquisitions","Separate a proposal from a signed or completed transaction","Deal status","#393363","wire","fact","companies","stake|merger|buyout|acqui|deal|takeover"],
+["stackpress","Stack Press","Technology","Explain the product change and who can use it","Technology at work","#1857a5","qa","impact","technology","software|chip|cloud|\\bai\\b|tech|platform"],
+["shopfront","Shopfront Review","Retail","Lead with prices, availability and buying behaviour","On the shelf","#9c392e","paper","impact","industry","consumer|retail|brand|shop|food|sales|fmcg"],
+["smallworks","Small Works","Small business","Focus on operating costs and practical steps for owners","Running a business","#136250","guide","action","enterprise","msme|sme|small business|entrepreneur"],
+["firstissue","First Issue","IPOs","Give the offer stage, issue terms and key dates","New listings","#46447b","data","when","markets","ipo|listing|issue|debut|subscription"],
+["policyfile","Policy File","Business regulation","Name the issuing authority and distinguish drafts from rules","The fine print","#6e412d","qa","context","economy","minister|rule|government|regulat|policy|reform"],
+["acrebyte","Acre & Beam","Real estate","Anchor the story in the location and development stage","Land and property","#435e24","paper","place","industry","real estate|property|housing|office space|homebuyer|realty"],
+["axlewire","Axle Wire","Mobility","Connect vehicle and transport news to operators and users","On the move","#ad3622","wire","impact","industry","vehicle|auto|\\bev\\b|airline|railway|transport|aviation"],
+["taxplain","Taxplain","Taxation","Spell out applicability, dates and stated exemptions","Who is affected?","#175872","guide","action","money","tax(?:es|ation|payer[s]?|able)?\\b|gst\\b|itr\\b|deduction"],
+["crossmeridian","Cross Meridian","World business","Explain the international context and identify the countries involved","Around the world","#253149","paper","context","world","global|world|uk\\b|us\\b|europe|asia|china"]
+]
